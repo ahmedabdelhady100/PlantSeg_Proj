@@ -29,7 +29,7 @@ All experiments were conducted using the Ultralytics YOLOv11 framework. To repro
 
 ```bash
 pip install ultralytics>=8.3.0
-
+```
 ---
 
 🚀 Usage & Evaluation
