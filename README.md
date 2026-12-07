@@ -27,16 +27,18 @@ Each experiment directory includes the best trained model checkpoint (`weights/b
 
 All experiments were conducted using the Ultralytics YOLOv11 framework. To reproduce the environment:
 
-```bash
+~~~bash
 pip install ultralytics>=8.3.0
-```
+~~~
+
 ---
 
-🚀 Usage & Evaluation
-1. Run Inference with a Trained Checkpoint
-You can load any best.pt weight file to run instance segmentation on new leaf images:
+## 🚀 Usage & Evaluation
 
-Python
+### 1. Run Inference with a Trained Checkpoint
+You can load any `best.pt` weight file to run instance segmentation on new leaf images:
+
+~~~python
 from ultralytics import YOLO
 
 # Load the trained Union-Box YOLOv11n-seg model (Seed 42, alpha=0.15)
@@ -44,21 +46,27 @@ model = YOLO("union_alpha0.15_seed42/weights/best.pt")
 
 # Run prediction on an image
 results = model.predict(source="path/to/leaf_image.jpg", save=True, conf=0.25)
-2. Validate on the PlantSeg Test/Validation Split
-To reproduce the reported Box and Mask mAP metrics using your local data.yaml:
+~~~
 
-Bash
+### 2. Validate on the PlantSeg Test/Validation Split
+To reproduce the reported Box and Mask mAP metrics using your local `data.yaml`:
+
+~~~bash
 yolo segment val model=union_alpha0.15_seed42/weights/best.pt data=path/to/data.yaml
-3. Reproducing Training
-Exact hyperparameters (input resolution, batch size, optimizer settings, learning rate schedule, and seed) for every run are preserved in each folder's args.yaml.
+~~~
 
-Bash
+### 3. Reproducing Training
+Exact hyperparameters (input resolution, batch size, optimizer settings, learning rate schedule, and seed) for every run are preserved in each folder's `args.yaml`.
+
+~~~bash
 yolo segment train data=path/to/data.yaml model=yolo11n-seg.pt seed=42
-📊 Key Contents per Run Folder
-weights/best.pt: Model weights achieving the highest validation fitness score.
+~~~
 
-results.csv: Complete training and validation metrics across all epochs (metrics/mAP50(B), metrics/mAP50-95(B), metrics/mAP50(M), metrics/mAP50-95(M)).
+---
 
-args.yaml: Full record of training hyperparameters and random seed.
+## 📊 Key Contents per Run Folder
 
-*.png: Normalized confusion matrices, F1-confidence curves, and Precision-Recall curves.
+* `weights/best.pt`: Model weights achieving the highest validation fitness score.
+* `results.csv`: Complete training and validation metrics across all epochs (`metrics/mAP50(B)`, `metrics/mAP50-95(B)`, `metrics/mAP50(M)`, `metrics/mAP50-95(M)`).
+* `args.yaml`: Full record of training hyperparameters and random seed.
+* `*.png`: Normalized confusion matrices, F1-confidence curves, and Precision-Recall curves.
