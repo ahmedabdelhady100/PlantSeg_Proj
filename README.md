@@ -30,6 +30,8 @@ All experiments were conducted using the Ultralytics YOLOv11 framework. To repro
 ```bash
 pip install ultralytics>=8.3.0
 
+---
+
 🚀 Usage & Evaluation
 1. Run Inference with a Trained Checkpoint
 You can load any best.pt weight file to run instance segmentation on new leaf images:
